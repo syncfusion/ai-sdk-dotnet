@@ -1,0 +1,25 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Syncfusion.AI.Diagnostics", "Syncfusion.AI.Diagnostics.csproj", "{8B0F2C4B-1698-514F-80B6-5426BB18918F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8B0F2C4B-1698-514F-80B6-5426BB18918F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B0F2C4B-1698-514F-80B6-5426BB18918F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B0F2C4B-1698-514F-80B6-5426BB18918F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B0F2C4B-1698-514F-80B6-5426BB18918F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {80E7B777-C9A4-5DB9-B4E6-3AD72EA29A31}
+	EndGlobalSection
+EndGlobal
