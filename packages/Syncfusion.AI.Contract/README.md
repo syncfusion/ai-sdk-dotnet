@@ -1,16 +1,19 @@
 # Syncfusion.AI.Contract
 
-The shared types of the Syncfusion® AI SDK for .NET: run records, messages, typed tools, JSON patches, feedback records and the error codes. Every other `Syncfusion.AI.*` package depends on it and on nothing else.
+The shared contract layer of the Syncfusion® AI SDK for .NET. It defines run records, messages, typed tools, provider interfaces, governance contracts, telemetry types, and error codes used by the SDK packages.
 
-## Install
+## Requirements
 
-```bash
+- .NET 8 or later
+- Targets .NET 8.0, .NET 10.0, and .NET 11.0
+
+## Installation
+
+```shell
 dotnet add package Syncfusion.AI.Contract
 ```
 
-Requires .NET 8 or later.
-
-## Define a typed tool
+## Define a Typed Tool
 
 ```csharp
 using Syncfusion.AI.Contract;
@@ -18,18 +21,56 @@ using Syncfusion.AI.Contract;
 public sealed record WeatherInput(string City);
 public sealed record WeatherReport(string City, int TemperatureC, string Sky);
 
-// The input type gives the model its schema; the report is sent to the model as JSON.
 var getWeather = ContractTool.Create<WeatherInput, WeatherReport>(
-    "get_weather", "Get the current weather in a city",
-    (input, _) => Task.FromResult(new WeatherReport(input.City, 21, "sunny")));
+    "get_weather",
+    "Get the current weather in a city",
+    (input, cancellationToken) => Task.FromResult(
+        new WeatherReport(input.City, 21, "sunny")));
 ```
 
-## What it gives you
+The input type supplies the tool JSON schema. The typed output is serialized and supplied to subsequent model calls.
 
-- **Run records:** `RunRecord`, `RunMessage` and the run update events, validated by the shared `run.schema.json`.
-- **Tools:** `ContractTool`, `ToolDeclaration`, approval and reversibility fields.
-- **Model interface:** `IAIProvider` and `IStreamingAIProvider`, the interfaces `SfRunner` and the provider classes share.
-- **Governance hooks:** `IToolAuthorizationEnforcer`, `IGuardrailPipeline`, `IComplianceAuditSink`.
-- **Errors:** `AIException` and `AIErrorCodes`.
-- **Telemetry:** the SDK reports anonymous usage events in development builds only, never prompts, tool names, model ids, endpoints or keys. Opt out with `Syncfusion.Telemetry.Telemetry.Disable()` before first use.
+## Create a Delegate Provider
+
+Use the contract types to implement or simulate an AI provider:
+
+```csharp
+using Syncfusion.AI.Contract;
+
+IAIProvider provider = new TestProvider();
+
+public sealed class TestProvider : IAIProvider
+{
+    public string Name => "test";
+    public string ModelId => "test-model";
+    public string Kind => "custom";
+    public bool IsLocalOrOnPrem => true;
+
+    public Task<ModelTurn> CompleteAsync(
+        IReadOnlyList<RunMessage> messages,
+        IReadOnlyList<ToolDeclaration> tools,
+        CancellationToken cancellationToken)
+        => Task.FromResult(new ModelTurn(Text: "The weather is sunny."));
+}
+```
+
+`DelegateProvider` in `Syncfusion.AI.Core` provides a simpler function-based test provider.
+
+## Main Features
+
+- **Run records:** `RunRecord`, `RunMessage`, `RunUpdate`, and run lifecycle types.
+- **Typed tools:** `ContractTool`, `ToolDeclaration`, tool calls, approvals, and reversibility metadata.
+- **Model interfaces:** `IAIProvider`, `IStreamingAIProvider`, `ModelTurn`, `ModelChunk`, and model capabilities.
+- **Structured output:** `OutputSchema`, `OutputKind`, and structured run output types.
+- **Governance contracts:** `IToolAuthorizationEnforcer`, `IGuardrailPipeline`, `IComplianceAuditSink`, and tenant identity types.
+- **Context and feedback:** shared context, run feedback, and annotation contracts.
+- **Errors:** `AIException`, `AIErrorCodes`, and structured error metadata.
+- **Telemetry:** usage and run telemetry contracts shared across the SDK.
+
+The contract package is the foundational dependency for the `Syncfusion.AI.*` packages.
+
+## Documentation
+
+- [AI SDK for .NET documentation](https://help.syncfusion.com/ai-sdk/aspnet-core/)
+- [Error codes](https://help.syncfusion.com/ai-sdk/aspnet-core/reference/error-codes)
 

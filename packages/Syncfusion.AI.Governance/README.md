@@ -1,45 +1,62 @@
 # Syncfusion.AI.Governance
 
-What an agent may see and do, for the Syncfusion® AI SDK for .NET: tool authorization by role, approval validation, guardrails and PII redaction, a tamper-evident audit log, tenant isolation, and SSRF checks. It runs inside your process; no policy service is called unless you plug one in.
+Governance controls for the Syncfusion® AI SDK for .NET. It defines what an agent may see and do through role-based tool authorization, approval validation, guardrails, PII redaction, audit sinks, tenant isolation, and network safety checks.
 
-## Install
+Governance runs inside the application process. It calls an external policy service only when an integration such as OPA is configured.
 
-```bash
+## Requirements
+
+- .NET 8 or later
+- Targets .NET 8.0, .NET 10.0, and .NET 11.0
+
+## Installation
+
+```shell
+dotnet add package Syncfusion.AI.Governance
 dotnet add package Syncfusion.AI.Core
 dotnet add package Syncfusion.AI.Providers
-dotnet add package Syncfusion.AI.Governance
 ```
 
-Requires .NET 8 or later.
-
-## Quick start: role-gated tools
+## Quick Start: Role-Gated Tools
 
 ```csharp
 using Syncfusion.AI.Contract;
 using Syncfusion.AI.Core;
 using Syncfusion.AI.Governance;
 
-// provider: any provider from Syncfusion.AI.Providers.
-// readReport, deleteRecords and refund are RunnerTool instances; refund is declared with RequiresApproval: true.
 var runner = new SfRunner(provider)
 {
     Tools = [readReport, deleteRecords, refund],
-    // Who is asking. The policy reads the roles from here.
-    Identity = new TenantIdentityContext("acme", "alice", new HashSet<string> { "analyst" }, new Dictionary<string, string>()),
-    // Only an admin may use delete_records; other roles never see it and a call is refused.
-    Authorization = new SfToolAuthorization([new ToolAuthorizationPolicy("delete_records", RequiredRoles: new HashSet<string> { "admin" })]),
+    Identity = new TenantIdentityContext(
+        "acme",
+        "alice",
+        new HashSet<string> { "analyst" },
+        new Dictionary<string, string>()),
+    Authorization = new SfToolAuthorization(
+    [
+        new ToolAuthorizationPolicy(
+            "delete_records",
+            RequiredRoles: new HashSet<string> { "admin" })
+    ])
 };
 ```
 
-A tool declared with `RequiresApproval` pauses the run until your app decides.
+A tool declared with `RequiresApproval` pauses the run until the application validates and applies an approval decision.
 
-## Main features
+## Main Features
 
-- **Tool authorization:** `SfToolAuthorization` and `ToolAuthorizationPolicy`.
-- **Approvals:** `ApprovalDecisionValidator` checks that an approval matches the paused call.
-- **Guardrails:** `SfGuardrails`, prompt-injection screening, PII redaction and stream scanning. A safety stage that did not inspect the content says so (`GuardrailEvaluationState`).
-- **Audit:** `ComplianceAuditFileSink` and `ComplianceAuditInMemorySink`.
-- **Isolation and network safety:** `TenantIsolationGuard`, `SsrfUrlValidator`, `ExecutionCredentialGate`.
-- **MCP server:** `SfMcpServer` exposes tools with these controls applied.
-- **External policy:** `IOpaPolicyEngine` plugs in an OPA server.
+- **Tool authorization:** `SfToolAuthorization` and `ToolAuthorizationPolicy` gate tool access by role or external policy.
+- **Approval validation:** `ApprovalDecisionValidator` verifies that an approval matches the paused tool call.
+- **Guardrails:** `SfGuardrails` provides prompt-injection screening, PII redaction, and stream scanning.
+- **PII controls:** redact and inspect sensitive content in inputs and generated output.
+- **Audit:** `ComplianceAuditFileSink` and `ComplianceAuditInMemorySink` record governed run activity.
+- **Tenant isolation:** `TenantIsolationGuard` limits access across tenant and identity boundaries.
+- **Network safety:** `SsrfUrlValidator` and `ExecutionCredentialGate` reduce SSRF and credential risks.
+- **MCP server:** `SfMcpServer` exposes governed tools through the MCP server integration.
+- **External policy:** `IOpaPolicyEngine` integrates an application with an OPA policy service.
+
+## Documentation
+
+- [AI SDK for .NET documentation](https://help.syncfusion.com/ai-sdk/aspnet-core/)
+- [Error codes](https://help.syncfusion.com/ai-sdk/aspnet-core/reference/error-codes)
 
