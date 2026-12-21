@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\targets\MultiTargeting.targets" />
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>Syncfusion.AI.Diagnostics</PackageId>
+    <Title>Syncfusion AI SDK Diagnostics and Evaluation for .NET</Title>
+    <AssemblyName>Syncfusion.AI.Diagnostics</AssemblyName>
+    <RootNamespace>Syncfusion.AI.Diagnostics</RootNamespace>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <Copyright>Copyright (c) 2001 - 2026 Syncfusion® Inc.</Copyright>
+    <Description>Test and monitor agents built with the Syncfusion® AI SDK for .NET. Replay past runs for evaluation, track cost with OpenTelemetry, inspect traces locally, and use ready-made eval packs.</Description>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PackageIcon>syncfusion_logo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+    <None Include="syncfusion_logo.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.AI.Contract" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The shared trace viewer (D-075 D7), embedded from the vendored contract so there is no copy to keep in sync. -->
+    <EmbeddedResource Include="..\..\..\contract\hub-shared\trace-viewer\trace-viewer.html" LogicalName="Syncfusion.AI.Diagnostics.trace-viewer.html" Link="trace-viewer.html" />
+  </ItemGroup>
+</Project>

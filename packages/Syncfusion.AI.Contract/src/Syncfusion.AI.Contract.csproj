@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\targets\MultiTargeting.targets" />
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>Syncfusion.AI.Contract</PackageId>
+    <Title>Syncfusion AI SDK Contracts for .NET</Title>
+    <AssemblyName>Syncfusion.AI.Contract</AssemblyName>
+    <RootNamespace>Syncfusion.AI.Contract</RootNamespace>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <Copyright>Copyright (c) 2001 - 2026 Syncfusion® Inc.</Copyright>
+    <Description>The foundation of the Syncfusion® AI SDK for .NET. It defines the tools and run records that your agents, runtimes and test tools share.</Description>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PackageIcon>syncfusion_logo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+    <None Include="syncfusion_logo.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Anonymous development-time usage events (D-087), sent only through AiSdkTelemetry. -->
+    <PackageReference Include="Syncfusion.Telemetry" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The vendored schema RunRecordValidator checks against; embedded from contract/ so there is no copy to keep in sync. -->
+    <EmbeddedResource Include="..\..\..\contract\schema\run.schema.json" LogicalName="Syncfusion.AI.Contract.run.schema.json" Link="run.schema.json" />
+  </ItemGroup>
+</Project>

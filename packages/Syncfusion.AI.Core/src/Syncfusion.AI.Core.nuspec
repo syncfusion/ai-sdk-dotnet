@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Syncfusion.AI.Core</id>
+    <version>##studioVersion##</version>
+    <title>Syncfusion AI SDK Agent Runtime for .NET</title>
+    <authors>Syncfusion Inc.</authors>
+    <owners>Syncfusion Inc.</owners>
+    <projectUrl>https://www.syncfusion.com/ai-sdk/?utm_source=nuget&amp;utm_medium=listing</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="file">LICENSE.txt</license>
+    <icon>syncfusion_logo.png</icon>
+    <iconUrl>https://www.syncfusion.com/content/images/nuget/sync_logo_icon.png</iconUrl>
+    <description>The agent runtime for the Syncfusion® AI SDK for .NET. Run agents with tools, route requests between models, and manage conversation context.</description>
+    <copyright>Copyright (c) 2001 - 2026 Syncfusion® Inc.</copyright>
+    <repository type="git" url="https://gitea.syncfusion.com/essential-studio/ai-sdk-dotnet.git" />
+    <tags>Syncfusion AI SDK agent LLM</tags>
+    <releaseNotes>https://help.syncfusion.com/ai-sdk/release-notes/36.1.28?utm_source=nuget&amp;utm_medium=listing</releaseNotes>
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Syncfusion.AI.Contract" version="##studioVersion##" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net10.0">
+        <dependency id="Syncfusion.AI.Contract" version="##studioVersion##" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net11.0">
+        <dependency id="Syncfusion.AI.Contract" version="##studioVersion##" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="LICENSE.txt" target="" />
+    <file src="syncfusion_logo.png" target="" />
+    <file src="lib\net8.0\Syncfusion.AI.Core.dll" target="lib\net8.0" />
+    <file src="lib\net8.0\Syncfusion.AI.Core.xml" target="lib\net8.0" />
+    <file src="lib\net10.0\Syncfusion.AI.Core.dll" target="lib\net10.0" />
+    <file src="lib\net10.0\Syncfusion.AI.Core.xml" target="lib\net10.0" />
+    <file src="lib\net11.0\Syncfusion.AI.Core.dll" target="lib\net11.0" />
+    <file src="lib\net11.0\Syncfusion.AI.Core.xml" target="lib\net11.0" />
+  </files>
+</package>
